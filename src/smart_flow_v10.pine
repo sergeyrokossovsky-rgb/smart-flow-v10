@@ -45,7 +45,7 @@ C_FALSE_SWEEP = color.rgb(255, 165, 0)
 // 2️⃣ SETTINGS
 // ──────────────────────────────────────────────────────
 
-// — LIQUIDITY PROFILER V10 —
+// - LIQUIDITY PROFILER V10 -
 grp_liq = "Liquidity Profiler"
 enable_liq_zones   = input.bool(true, "Enable Liquidity Zones", group=grp_liq, tooltip="Draw BSL/SSL zones on chart. Disable to hide all liquidity visuals.")
 enable_zone_hierarchy = input.bool(true, "Zone Hierarchy (Macro / Local / Micro)", group=grp_liq,
@@ -67,19 +67,19 @@ ssl_outline_col    = input.color(color.new(C_SSL, 0), "SSL Outline", group=grp_l
 liq_buy_delta_col  = input.color(color.new(C_SSL, 0), "Delta: Buying", group=grp_liq)
 liq_sell_delta_col = input.color(color.new(C_BSL, 0), "Delta: Selling", group=grp_liq)
 
-// — MTF —
+// - MTF -
 grp_mtf = "Multi-Timeframe Filter"
 use_mtf        = input.bool(true, "Enable MTF Trend Filter", group=grp_mtf, tooltip="Filter signals against higher timeframe trend. Improves win rate.")
 mtf_tf         = input.timeframe("240", "MTF Timeframe", group=grp_mtf, tooltip="Higher timeframe for trend confirmation. 240 = H4 on H1 chart.")
 mtf_ema_fast   = input.int(20, "MTF EMA Fast", group=grp_mtf, tooltip="Fast EMA period on the MTF timeframe.")
 mtf_ema_slow   = input.int(50, "MTF EMA Slow", group=grp_mtf, tooltip="Slow EMA period on the MTF timeframe.")
 
-// — SESSION —
+// - SESSION -
 grp_session = "Session Filter"
 use_session   = input.bool(false, "Use Session Filter", group=grp_session, tooltip="Only generate signals within the specified trading session.")
 session_time  = input.session("0600-1800", "Trading Session", group=grp_session, tooltip="Session window in HHMM-HHMM format (exchange timezone).")
 
-// — CONTEXT ENGINE V10 —
+// - CONTEXT ENGINE V10 -
 grp_ctx = "Context Engine"
 ctx_preset = input.string("Balanced", "Context Preset", group=grp_ctx, options=["Aggressive", "Balanced", "Conservative", "Custom"],
      tooltip="Aggressive = lower thresholds, more signals. Conservative = higher thresholds, fewer signals. Custom = manual weights.")
@@ -93,7 +93,7 @@ div_hard_filter = input.bool(false, "Divergence as Hard Contradiction", group=gr
 only_trend = input.bool(true, "Only Trade in Trend", group=grp_ctx, tooltip="Block counter-trend signals. Only allow signals in the EMA trend direction.")
 min_atr_ratio = input.float(0.5, "Min ATR Ratio", group=grp_ctx, tooltip="Minimum ATR/SMA ratio to consider market active enough for signals.")
 
-// — SIGNAL GRADING —
+// - SIGNAL GRADING -
 grp_grade = "Signal Grading"
 grade_ap_thresh = input.float(80.0, "A+ Threshold %", group=grp_grade, minval=50, maxval=100, tooltip="Confidence % required for A+ grade. Highest quality signals.")
 grade_a_thresh  = input.float(65.0, "A Threshold %", group=grp_grade, minval=40, maxval=90, tooltip="Confidence % required for A grade. Strong signals.")
@@ -102,7 +102,7 @@ grade_c_thresh  = input.float(35.0, "C Threshold %", group=grp_grade, minval=20,
 require_fvg_confluence = input.bool(true, "A+ Requires FVG Confluence", group=grp_grade, tooltip="A+ signals must have an unfilled FVG nearby.")
 require_liq_confluence = input.bool(true, "A Requires Liquidity Confluence", group=grp_grade, tooltip="A signals must have a recently swept liquidity zone nearby.")
 
-// — SWEEP TRACKER —
+// - SWEEP TRACKER -
 grp_sweep = "SweepTracker Engine"
 sweep_length      = input.int(20, "Sweep Lookback", group=grp_sweep, minval=5, maxval=100, tooltip="Bars to look back for high/low break detection.")
 sweep_vol_mult_n  = input.float(2.0, "Sweep Volume Mult (Normal)", group=grp_sweep, minval=0.5, step=0.1, tooltip="Volume must exceed SMA by this multiple to qualify as sweep. Adjusted by normalization.")
@@ -116,13 +116,13 @@ show_sweep_levels = input.bool(false, "Show Sweep Break Levels", group=grp_sweep
 sweep_line_style  = input.string("Circles", "Sweep Level Style", group=grp_sweep, options=["Circles", "Steps", "Solid"])
 show_sweep_zones  = input.bool(true, "Show Sweep Zone", group=grp_sweep, tooltip="Highlight the zone between sweep level and extremum while active.")
 
-// — MULTI-ASSET NORMALIZATION —
+// - MULTI-ASSET NORMALIZATION -
 grp_norm = "Multi-Asset Normalization"
 enable_normalization = input.bool(true, "Enable Auto-Normalization", group=grp_norm, tooltip="Auto-adjust sweep volume, FVG ATR, and min ATR thresholds based on asset volatility profile.")
 norm_lookback = input.int(100, "Normalization Lookback", group=grp_norm, minval=50, maxval=500, tooltip="Bars used to calculate ATR percentile rank. Higher = smoother normalization.")
 norm_atr_sensitivity = input.float(0.5, "ATR Regime Sensitivity", group=grp_norm, minval=0.1, maxval=1.0, step=0.1, tooltip="How aggressively thresholds adjust to volatility. 1.0 = full adjustment, 0.1 = minimal.")
 
-// — FALSE SWEEP DETECTION —
+// - FALSE SWEEP DETECTION -
 grp_false = "False Sweep Detection"
 enable_false_sweep = input.bool(true, "Enable False Sweep Filter", group=grp_false, tooltip="Detect and flag sweeps that likely are NOT institutional liquidity events. Downgrades signal grade by 1 level.")
 false_sweep_min_depth = input.float(0.3, "Min Depth (x ATR)", group=grp_false, minval=0.1, maxval=1.0, step=0.05, tooltip="Sweeps penetrating less than this ATR multiple are suspiciously shallow.")
@@ -130,7 +130,7 @@ false_sweep_vol_ratio = input.float(0.7, "Min Vol Ratio vs Sweep Avg", group=grp
 false_sweep_body_ratio = input.float(0.6, "Max Body/Range for False", group=grp_false, minval=0.3, maxval=0.9, step=0.1, tooltip="Large body relative to range suggests momentum bar, not a liquidity sweep.")
 false_sweep_rsi_extreme = input.bool(true, "RSI Extreme Check", group=grp_false, tooltip="If RSI is NOT in oversold/overbought zone, there is no rejection pressure, suggesting false sweep.")
 
-// — VSA —
+// - VSA -
 grp_vsa = "VSA Patterns (SV / NS)"
 max_vsa_markers   = input.int(40, "Max Markers", group=grp_vsa, minval=10, maxval=180, tooltip="Maximum number of SV/NS labels on chart.")
 vsa_lbl_size      = input.string("Small", "Label Size", group=grp_vsa, options=["Tiny", "Small", "Normal"])
@@ -147,7 +147,7 @@ sv_text_final = color.new(sv_text_col, sv_text_tr)
 ns_text_final = color.new(ns_text_col, ns_text_tr)
 vsa_lbl_sz    = vsa_lbl_size == "Tiny" ? size.tiny : vsa_lbl_size == "Normal" ? size.normal : size.small
 
-// — FVG —
+// - FVG -
 grp_fvg = "Fair Value Gap (FVG)"
 enable_fvg         = input.bool(true, "Enable FVG", group=grp_fvg, tooltip="Detect and draw Fair Value Gaps on chart.")
 show_fvg_chart     = input.bool(true, "Show FVG (Current TF)", group=grp_fvg, tooltip="Draw FVG zones on the current timeframe.")
@@ -195,13 +195,13 @@ fvg_htf_bear_border = fvg_htf_own_colors ? color.new(fvg_htf_bear_base, fvg_htf_
 fvg_lbl_final   = color.new(fvg_lbl_col, fvg_lbl_tr)
 fvg_lbl_sz      = fvg_label_size == "Tiny" ? size.tiny : fvg_label_size == "Normal" ? size.normal : size.small
 
-// — HV LEVELS —
+// - HV LEVELS -
 grp_hv = "Prev Session High-Vol Levels"
 show_hv_levels = input.bool(true, "Show Prev Session HV Levels", group=grp_hv, tooltip="Plot high and low of the highest-volume bar from the previous session.")
 hv_line_width  = input.int(2, "HV Line Width", group=grp_hv, minval=1, maxval=5)
 hv_line_style  = input.string("Circles", "HV Line Style", group=grp_hv, options=["Circles", "Steps", "Solid"])
 
-// — PERFORMANCE —
+// - PERFORMANCE -
 grp_perf = "Performance"
 max_history = input.int(500, "Max Bars Back", group=grp_perf, tooltip="Maximum bars to keep in calculations. Lower = faster but less history.")
 vol_fast_len   = input.int(20,  "Fast Volume SMA", group=grp_perf, tooltip="Short-term volume moving average for comparison.")
@@ -1053,11 +1053,11 @@ if sv_isActive
             sv_speed_score := barsElapsed == 1 ? 100.0 : barsElapsed == 2 ? 80.0 : barsElapsed == 3 ? 60.0 : 40.0
             body_reclaim = (close - open) / atr
             sv_rejection_score := math.min(100, body_reclaim * 60.0)
-            // Phase 2: Wick score for longs — lower wick / range (bigger wick = rejection of lows)
+            // Phase 2: Wick score for longs - lower wick / range (bigger wick = rejection of lows)
             bar_rng = high - low
             lower_wick = math.min(open, close) - low
             sv_wick_score := bar_rng > 0 ? math.min(100, (lower_wick / bar_rng) * 100) : 0.0
-            // Phase 2: Close position for longs — close above midpoint = stronger reclaim
+            // Phase 2: Close position for longs - close above midpoint = stronger reclaim
             sv_close_position_score := bar_rng > 0 ? math.min(100, ((close - low) / bar_rng) * 100) : 50.0
             sv_isActive := false
             sv_cooldown := sweep_cooldown
@@ -1071,11 +1071,11 @@ if sv_isActive
             sv_speed_score := barsElapsed == 1 ? 100.0 : barsElapsed == 2 ? 80.0 : barsElapsed == 3 ? 60.0 : 40.0
             body_reclaim = (open - close) / atr
             sv_rejection_score := math.min(100, body_reclaim * 60.0)
-            // Phase 2: Wick score for shorts — upper wick / range (bigger wick = rejection of highs)
+            // Phase 2: Wick score for shorts - upper wick / range (bigger wick = rejection of highs)
             bar_rng = high - low
             upper_wick = high - math.max(open, close)
             sv_wick_score := bar_rng > 0 ? math.min(100, (upper_wick / bar_rng) * 100) : 0.0
-            // Phase 2: Close position for shorts — close below midpoint = stronger reclaim
+            // Phase 2: Close position for shorts - close below midpoint = stronger reclaim
             sv_close_position_score := bar_rng > 0 ? math.min(100, ((high - close) / bar_rng) * 100) : 50.0
             sv_isActive := false
             sv_cooldown := sweep_cooldown
@@ -1083,7 +1083,7 @@ if sv_isActive
             sv_isActive := false
             sv_cooldown := sweep_cooldown
 
-// V10 + Phase 2: Sweep Quality Score (0-100) — enhanced with wick + close position
+// V10 + Phase 2: Sweep Quality Score (0-100) - enhanced with wick + close position
 sweep_quality = (sv_depth_score * 0.20 + sv_speed_score * 0.25 + sv_volume_score * 0.15 + sv_rejection_score * 0.20 + sv_wick_score * 0.10 + sv_close_position_score * 0.10)
 sweep_quality := (sweep_buy_signal or sweep_sell_signal) ? sweep_quality : 0.0
 
@@ -1103,7 +1103,7 @@ if sweep_buy_signal or sweep_sell_signal
         avg_sweep_vol := (avg_sweep_vol * sweep_count + sweep_vol) / (sweep_count + 1)
     sweep_count += 1
 
-// False sweep detection (instant, no retrospective — only on signal bar)
+// False sweep detection (instant, no retrospective - only on signal bar)
 is_false_sweep := false
 if enable_false_sweep and (sweep_buy_signal or sweep_sell_signal)
     sweep_body = math.abs(close - open)
@@ -1123,7 +1123,7 @@ if enable_false_sweep and (sweep_buy_signal or sweep_sell_signal)
     is_false_sweep := false_count >= 2
 
 // ──────────────────────────────────────────────────────
-// 1️⃣4️⃣ FVG–SWEEP CONFLUENCE  ← V10 NEW
+// 1️⃣4️⃣ FVG-SWEEP CONFLUENCE  ← V10 NEW
 // ──────────────────────────────────────────────────────
 // Check if there's an unfilled FVG in the direction of the sweep reclaim
 f_has_fvg_near(float price, bool is_bull, float threshold_atr) =>
@@ -1228,7 +1228,7 @@ f_signal_grade(bool is_long) =>
     b_ok = conf >= grade_b_thresh
     c_ok = conf >= grade_c_thresh
     raw_grade = ap_ok ? 4 : a_ok ? 3 : b_ok ? 2 : c_ok ? 1 : 0
-    // Phase 2: False sweep penalty — downgrade by 1 level
+    // Phase 2: False sweep penalty - downgrade by 1 level
     is_false = is_long ? (sweep_buy_signal and is_false_sweep) : (sweep_sell_signal and is_false_sweep)
     adjusted = is_false and raw_grade > 0 ? raw_grade - 1 : raw_grade
     adjusted

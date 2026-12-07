@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero-v10.svg" alt="Smart Flow v10 — Liquidity Engine" width="100%">
+  <img src="assets/hero-v10.svg" alt="Smart Flow v10 - Liquidity Engine" width="100%">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 > **Status: legacy.** The v10 source is published as-is for reference and study: [`src/smart_flow_v10.pine`](src/smart_flow_v10.pine).
 > The trading logic is unchanged from the original build. A full audit found 13 logic issues (see [Known issues](#-known-issues)).
-> For trading, use the maintained successor: **[Smart Flow v11 — Liquidity Sweeps & Trade Plan](https://github.com/sergeyrokossovsky-rgb/smart-flow)**.
+> For trading, use the maintained successor: **[Smart Flow v11 - Liquidity Sweeps & Trade Plan](https://github.com/sergeyrokossovsky-rgb/smart-flow)**.
 
 ---
 
